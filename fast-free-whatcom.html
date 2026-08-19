@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast &amp; Free Whatcom — a riders' campaign</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --ink:#1C2621;
+    --ink-soft:#3C4A42;
+    --paper:#E9EAE1;
+    --paper-deep:#DCDED2;
+    --card:#FBFAF4;
+    --line-free:#2F6F4E;
+    --line-free-deep:#1E4A33;
+    --line-para:#B4502A;
+    --line-para-deep:#7E361B;
+    --line-vote:#1F5C73;
+    --line-vote-deep:#153F4E;
+    --amber:#EFA82A;
+    --amber-deep:#8A5F14;
+    --hair:rgba(28,38,33,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+    margin:0;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{padding:88px 0;}
+  @media (max-width:720px){section{padding:56px 0;} .wrap{padding:0 20px;}}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:var(--paper);
+    border-bottom:3px solid var(--amber);
+  }
+  .navrow{
+    max-width:1120px;margin:0 auto;padding:0 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--amber);flex:none;}
+  nav.links{display:flex;gap:26px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+  nav.links a{text-decoration:none;color:var(--paper);opacity:0.85;border-bottom:2px solid transparent;padding-bottom:4px;}
+  nav.links a:hover{opacity:1;border-color:var(--amber);}
+  @media (max-width:680px){nav.links{display:none;}}
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--amber);
+    color:var(--ink);
+    overflow:hidden;
+    border-bottom:1px solid var(--amber-deep);
+  }
+  .ticker-track{
+    display:flex;white-space:nowrap;width:max-content;
+    font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;
+    padding:9px 0;
+    animation:scroll-left 26s linear infinite;
+  }
+  .ticker-track span{padding:0 22px;letter-spacing:0.02em;}
+  .ticker-track span:not(:last-child){border-right:1px solid rgba(28,38,33,0.35);}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 40px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+    letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow .bar{width:26px;height:3px;background:var(--line-free);}
+  .hero h1{font-size:clamp(52px,9.5vw,108px);}
+  .hero h1 .line2{color:var(--line-vote);}
+  .hero h1 .line3{color:var(--line-para);}
+  .hero-sub{
+    max-width:600px;margin-top:28px;font-size:18px;color:var(--ink-soft);
+  }
+  .hero-sub b{color:var(--ink);}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Public Sans',sans-serif;font-weight:700;font-size:14px;
+    text-transform:uppercase;letter-spacing:0.03em;
+    padding:14px 24px;text-decoration:none;
+    border:2px solid var(--ink);border-radius:2px;
+  }
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover{background:var(--line-free-deep);border-color:var(--line-free-deep);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- system map ---------- */
+  .mapwrap{margin-top:64px;}
+  .maplegend{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .maplegend span{display:inline-flex;align-items:center;gap:8px;}
+  .swatch{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;}
+
+  /* ---------- departure board ---------- */
+  .board-section{background:var(--ink);color:var(--paper);}
+  .board-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:34px;}
+  .board-head h2{font-size:clamp(32px,5vw,50px);color:var(--paper);}
+  .board-head p{max-width:420px;color:rgba(233,234,225,0.72);font-size:14.5px;}
+  table.board{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:13.5px;}
+  table.board th{
+    text-align:left;text-transform:uppercase;letter-spacing:0.05em;font-size:11px;
+    color:rgba(233,234,225,0.55);font-weight:700;padding:10px 12px;border-bottom:1px solid rgba(233,234,225,0.25);
+  }
+  table.board td{padding:14px 12px;border-bottom:1px solid rgba(233,234,225,0.14);vertical-align:top;}
+  table.board td.metric{color:rgba(233,234,225,0.9);font-family:'Public Sans',sans-serif;font-weight:600;font-size:14px;}
+  table.board td.was{color:rgba(233,234,225,0.55);}
+  table.board td.now{color:var(--amber);font-weight:700;}
+  .board-note{margin-top:26px;font-size:13px;color:rgba(233,234,225,0.6);border-left:3px solid var(--amber);padding-left:14px;}
+  @media (max-width:640px){
+    table.board thead{display:none;}
+    table.board, table.board tbody, table.board tr, table.board td{display:block;width:100%;}
+    table.board tr{border-bottom:1px solid rgba(233,234,225,0.2);padding:10px 0;}
+    table.board td{border:none;padding:3px 0;}
+    table.board td.was::before{content:"Before: ";color:rgba(233,234,225,0.4);}
+    table.board td.now::before{content:"Sept 2026: ";color:var(--amber);}
+  }
+
+  /* ---------- goal lines ---------- */
+  .goal{border-top:1px solid var(--hair);}
+  .goal .wrap{padding:70px 28px;}
+  .goal-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:26px;}
+  .badge{
+    flex:none;width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:26px;color:var(--card);
+    border:3px solid var(--ink);
+  }
+  .goal h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:4px;}
+  .goal .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .goal-body{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;}
+  @media (max-width:800px){.goal-body{grid-template-columns:1fr;}}
+  .goal-body p{font-size:16px;color:var(--ink-soft);max-width:52ch;}
+  .stoplist{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair);}
+  .stoplist li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--hair);
+    font-size:14.5px;
+  }
+  .stoplist .num{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;flex:none;width:22px;padding-top:1px;}
+  .fact{
+    background:var(--card);border:1px solid var(--hair);border-radius:4px;
+    padding:18px 20px;margin-top:20px;font-size:14px;color:var(--ink-soft);
+  }
+  .fact b{color:var(--ink);}
+
+  .line-f .badge{background:var(--line-free);}
+  .line-f .kicker,.line-f .num{color:var(--line-free-deep);}
+  .line-f .stoplist{border-color:rgba(47,111,78,0.25);}
+  .line-f .stoplist li{border-color:rgba(47,111,78,0.18);}
+
+  .line-p .badge{background:var(--line-para);}
+  .line-p .kicker,.line-p .num{color:var(--line-para-deep);}
+  .line-p .stoplist{border-color:rgba(180,80,42,0.25);}
+  .line-p .stoplist li{border-color:rgba(180,80,42,0.18);}
+
+  .line-d .badge{background:var(--line-vote);}
+  .line-d .kicker,.line-d .num{color:var(--line-vote-deep);}
+  .line-d .stoplist{border-color:rgba(31,92,115,0.25);}
+  .line-d .stoplist li{border-color:rgba(31,92,115,0.18);}
+
+  /* ---------- precedent ---------- */
+  .precedent{background:var(--paper-deep);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+  .precedent h2{font-size:clamp(26px,4vw,38px);margin-bottom:30px;}
+  .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:760px){.pcards{grid-template-columns:1fr;}}
+  .pcard{background:var(--card);border:1px solid var(--hair);border-radius:4px;padding:20px 22px;}
+  .pcard .place{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;}
+  .pcard p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+
+  /* ---------- action ---------- */
+  .action{background:var(--ink);color:var(--paper);}
+  .action h2{color:var(--paper);font-size:clamp(32px,5vw,52px);margin-bottom:14px;}
+  .action-sub{max-width:520px;color:rgba(233,234,225,0.72);font-size:15.5px;margin-bottom:44px;}
+  .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  @media (max-width:800px){.action-grid{grid-template-columns:1fr;}}
+
+  .signup label{display:block;font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(233,234,225,0.6);margin-bottom:6px;}
+  .signup input{
+    width:100%;padding:12px 14px;margin-bottom:16px;
+    background:rgba(233,234,225,0.06);border:1px solid rgba(233,234,225,0.3);
+    color:var(--paper);font-family:'Public Sans',sans-serif;font-size:14px;border-radius:2px;
+  }
+  .signup input::placeholder{color:rgba(233,234,225,0.4);}
+  .signup input:focus{outline:2px solid var(--amber);outline-offset:1px;}
+  .signup .btn-solid{background:var(--amber);border-color:var(--amber);color:var(--ink);width:100%;justify-content:center;}
+  .signup .btn-solid:hover{background:#F5BF5C;border-color:#F5BF5C;}
+  #signup-note{margin-top:14px;font-size:12.5px;color:rgba(233,234,225,0.55);}
+  #signup-msg{margin-top:14px;font-size:14px;font-weight:600;display:none;}
+  #signup-msg.ok{color:var(--amber);display:block;}
+  #signup-msg.err{color:#E9A2A2;display:block;}
+
+  .contactlist{list-style:none;margin:0;padding:0;}
+  .contactlist li{border-bottom:1px solid rgba(233,234,225,0.18);padding:16px 0;}
+  .contactlist a{
+    display:flex;justify-content:space-between;align-items:center;
+    text-decoration:none;color:var(--paper);font-weight:600;font-size:15px;
+  }
+  .contactlist a span.arrow{font-family:'Space Mono',monospace;color:var(--amber);}
+  .contactlist p{margin:4px 0 0;font-size:13px;color:rgba(233,234,225,0.55);}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 0;}
+  .footlegend{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px;font-family:'Space Mono',monospace;font-size:12px;}
+  .footlegend span{display:inline-flex;align-items:center;gap:8px;}
+  footer p{font-size:12.5px;color:var(--ink-soft);margin:4px 0;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navrow">
+    <div class="brand"><span class="dot"></span>Fast &amp; Free Whatcom</div>
+    <nav class="links">
+      <a href="#problem">The problem</a>
+      <a href="#plan">The plan</a>
+      <a href="#action">Take action</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>BASE FARE $1 → $2</span>
+      <span>REDUCED FARE → $1</span>
+      <span>PARATRANSIT → $3 / RIDE</span>
+      <span>MONTHLY CAP $60</span>
+      <span>BOARD VOTE 6–2, DEC 2025</span>
+      <span>FARES CHANGE SEPT 1, 2026</span>
+      <span>BASE FARE $1 → $2</span>
+      <span>REDUCED FARE → $1</span>
+      <span>PARATRANSIT → $3 / RIDE</span>
+      <span>MONTHLY CAP $60</span>
+      <span>BOARD VOTE 6–2, DEC 2025</span>
+      <span>FARES CHANGE SEPT 1, 2026</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="bar"></span>A riders' campaign for Whatcom County</div>
+    <h1>Fast.<br><span class="line2">Free.</span><br><span class="line3">For everyone.</span></h1>
+    <p class="hero-sub">
+      In December 2025, WTA's board voted 6 to 2 to raise fares — after roughly 225 riders showed up to oppose it.
+      Starting September 1, 2026, base fares double, Western Washington University's universal student pass ends,
+      and paratransit riders pay more per trip. <b>We think Whatcom County can do better than that: free public transit,
+      real investment in paratransit, and a governing board that includes the people who actually ride the bus.</b>
+    </p>
+    <div class="cta-row">
+      <a href="#action" class="btn btn-solid">Add your name</a>
+      <a href="#plan" class="btn btn-outline">See the three asks</a>
+    </div>
+
+    <div class="mapwrap">
+      <svg viewBox="0 0 1180 300" role="img" aria-labelledby="maptitle mapdesc" style="width:100%;height:auto;display:block;">
+        <title id="maptitle">Three campaign lines converging on fast and free transit for Whatcom County</title>
+        <desc id="mapdesc">A transit-map style diagram showing three lines — Free Fares, Paratransit, and Riders on the Board — each running from a starting stop to a shared terminal labeled Whatcom County.</desc>
+
+        <path d="M60,70 C 500,70 780,70 980,150 C 1030,168 1050,178 1080,190" fill="none" stroke="#2F6F4E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60,190 L 1080,190" fill="none" stroke="#1F5C73" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60,310 C 500,310 780,310 980,230 C 1030,212 1050,202 1080,190" fill="none" stroke="#B4502A" stroke-width="6" stroke-linecap="round" transform="translate(0,-30)"/>
+
+        <circle cx="60" cy="70" r="9" fill="#2F6F4E"/>
+        <circle cx="300" cy="70" r="6" fill="#2F6F4E"/>
+        <circle cx="620" cy="83" r="6" fill="#2F6F4E"/>
+        <text x="60" y="44" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="#1E4A33">LINE F — FREE FARES</text>
+
+        <circle cx="60" cy="190" r="9" fill="#1F5C73"/>
+        <circle cx="340" cy="190" r="6" fill="#1F5C73"/>
+        <circle cx="660" cy="190" r="6" fill="#1F5C73"/>
+        <text x="60" y="164" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="#153F4E">LINE D — RIDERS ON THE BOARD</text>
+
+        <circle cx="60" cy="280" r="9" fill="#B4502A"/>
+        <circle cx="300" cy="280" r="6" fill="#B4502A"/>
+        <circle cx="620" cy="267" r="6" fill="#B4502A"/>
+        <text x="60" y="256" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="#7E361B" transform="translate(0,-2)">LINE P — PARATRANSIT</text>
+
+        <circle cx="1080" cy="190" r="16" fill="#1C2621"/>
+        <circle cx="1080" cy="190" r="16" fill="none" stroke="#EFA82A" stroke-width="3"/>
+        <text x="1002" y="230" font-family="Big Shoulders Display, sans-serif" font-size="20" font-weight="800" fill="#1C2621" text-anchor="middle">WHATCOM CO.</text>
+      </svg>
+      <div class="maplegend">
+        <span><i class="swatch" style="background:#2F6F4E"></i>Free fares</span>
+        <span><i class="swatch" style="background:#B4502A"></i>Paratransit investment</span>
+        <span><i class="swatch" style="background:#1F5C73"></i>Riders on the board</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board-section" id="problem">
+  <div class="wrap">
+    <div class="board-head">
+      <h2>What changes<br>Sept 1, 2026</h2>
+      <p>WTA hadn't raised its cash fare since 2008. This is the plan the board approved instead of the alternative we're proposing below.</p>
+    </div>
+    <table class="board">
+      <thead>
+        <tr><th>Fare or policy</th><th>Today</th><th>Sept 2026</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="metric">Base fixed-route fare</td><td class="was">$1 / ride</td><td class="now">$2 / ride</td></tr>
+        <tr><td class="metric">Reduced fare</td><td class="was">Lower rate</td><td class="now">$1 / ride</td></tr>
+        <tr><td class="metric">Paratransit fare</td><td class="was">Lower rate</td><td class="now">$3 / ride</td></tr>
+        <tr><td class="metric">Monthly fare cap</td><td class="was">—</td><td class="now">around $60</td></tr>
+        <tr><td class="metric">WWU student bus pass</td><td class="was">Universal, prepaid</td><td class="now">Pay per ride</td></tr>
+        <tr><td class="metric">Cost for some students</td><td class="was">Flat pass fee</td><td class="now">Up to ~550% more per year</td></tr>
+      </tbody>
+    </table>
+    <p class="board-note">The board approved this plan 6–2 after a December 2025 meeting where about 225 residents turned out to oppose it. Not one of the nine voting seats on that board is reserved for a rider.</p>
+  </div>
+</section>
+
+<section class="goal line-f" id="plan">
+  <div class="wrap">
+    <div class="goal-head">
+      <div class="badge">F</div>
+      <div>
+        <div class="kicker">Line F</div>
+        <h2>Make the bus free — permanently</h2>
+      </div>
+    </div>
+    <div class="goal-body">
+      <div>
+        <p>Right now, riding free on WTA is limited to youth, riders 75 and older with a Gold Card, and paratransit-eligible riders on fixed routes. We want that extended to everyone, funded countywide instead of balanced on the backs of the riders who can least afford a fare hike.</p>
+        <div class="fact"><b>60% of Whatcom County residents living below the poverty line live within a quarter mile of a WTA stop.</b> Free transit isn't a perk here — it's direct anti-poverty policy, and it keeps cars off roads already choked during Bellingham's growth.</div>
+      </div>
+      <ul class="stoplist">
+        <li><span class="num">01</span><span>End fares for all fixed routes and paratransit, not just a subset of riders.</span></li>
+        <li><span class="num">02</span><span>Replace fare revenue with a countywide funding source — sales tax, a transportation benefit district, or employer and university partnerships modeled on the U-Pass WTA is currently phasing out.</span></li>
+        <li><span class="num">03</span><span>Phase it in if needed: students, seniors, and low-income riders first, universal fare-free next.</span></li>
+        <li><span class="num">04</span><span>Protect and expand the 15-minute GO Line frequency model that already works, instead of shrinking service to cover a budget gap.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="goal line-p">
+  <div class="wrap">
+    <div class="goal-head">
+      <div class="badge">P</div>
+      <div>
+        <div class="kicker">Line P</div>
+        <h2>Paratransit riders need more, not a $3 fare</h2>
+      </div>
+    </div>
+    <div class="goal-body">
+      <div>
+        <p>Paratransit exists for riders who often have no other way to get around — many are disabled or elderly. Under the September plan, their per-ride fare roughly triples. We think this is exactly backwards: paratransit should be growing, not getting more expensive for the people who depend on it most.</p>
+        <div class="fact"><b>Fold paratransit into the free-fare policy first.</b> If a countywide fund can only cover part of the system on day one, paratransit riders should be the ones protected, not the ones squeezed.</div>
+      </div>
+      <ul class="stoplist">
+        <li><span class="num">01</span><span>No paratransit fare increase — fold paratransit into the free-fare plan alongside fixed routes.</span></li>
+        <li><span class="num">02</span><span>Expand the paratransit vehicle fleet and add evening and weekend hours.</span></li>
+        <li><span class="num">03</span><span>Shrink pickup windows so riders aren't waiting hours for a scheduled trip.</span></li>
+        <li><span class="num">04</span><span>Set public, tracked performance targets for on-time pickups and trip denials.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="goal line-d">
+  <div class="wrap">
+    <div class="goal-head">
+      <div class="badge">D</div>
+      <div>
+        <div class="kicker">Line D</div>
+        <h2>Put a rider on the board</h2>
+      </div>
+    </div>
+    <div class="goal-body">
+      <div>
+        <p>WTA's Board of Directors has 10 seats. Nine are elected officials appointed by their cities and the county; the tenth is a non-voting seat held by the bus operators' union. Zero seats belong to the people who actually ride the bus every day. That's how a fare hike can pass 6–2 over the objection of 225 people in the room.</p>
+        <div class="fact"><b>Riders are the experts on their own commute.</b> A formal seat — or several — means the board hears directly from fixed-route and paratransit riders before a vote, not just after one.</div>
+      </div>
+      <ul class="stoplist">
+        <li><span class="num">01</span><span>Create one or more voting board seats reserved for fixed-route and paratransit riders.</span></li>
+        <li><span class="num">02</span><span>Select riders for those seats through an open, transparent public process — not board appointment alone.</span></li>
+        <li><span class="num">03</span><span>Require public comment and a rider-impact review before any future fare change.</span></li>
+        <li><span class="num">04</span><span>Publish board votes and rider turnout together, so the record is easy to follow.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="precedent">
+  <div class="wrap">
+    <h2>This isn't untested</h2>
+    <div class="pcards">
+      <div class="pcard">
+        <div class="place">Olympia, WA</div>
+        <p>Intercity Transit ran a multi-year fare-free pilot on its fixed-route buses, funded through the transit authority's own budget rather than rider fares.</p>
+      </div>
+      <div class="pcard">
+        <div class="place">Kansas City, MO</div>
+        <p>Became the first major U.S. city to make its entire bus system fare-free, funded through the city budget instead of rider payments.</p>
+      </div>
+      <div class="pcard">
+        <div class="place">Whatcom County</div>
+        <p>WTA already offers free rides to youth and to riders 75+ with a Gold Card — proof the fare-free model already exists here, just not for everyone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="action" id="action">
+  <div class="wrap">
+    <h2>Get involved</h2>
+    <p class="action-sub">Fares change September 1, 2026. The next WTA Board meeting is where riders can show up, speak, and push for something better than what's currently planned.</p>
+
+    <div class="action-grid">
+      <div class="signup">
+        <form id="signup-form" novalidate>
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="f-zip">Zip code (optional)</label>
+          <input id="f-zip" name="zip" type="text" placeholder="98225" autocomplete="postal-code">
+          <button type="submit" class="btn btn-solid">Add my name</button>
+          <p id="signup-msg" role="status"></p>
+        </form>
+        <p id="signup-note">This form isn't wired to a mailing list yet — before publishing, connect it to a real signature tool (Google Forms, Action Network, Mailchimp, etc).</p>
+      </div>
+
+      <div>
+        <ul class="contactlist">
+          <li>
+            <a href="https://www.ridewta.com/board-of-directors/" target="_blank" rel="noopener">WTA Board of Directors <span class="arrow">→</span></a>
+            <p>See who sits on the board and when meetings happen.</p>
+          </li>
+          <li>
+            <a href="https://www.cob.org/gov/council" target="_blank" rel="noopener">Bellingham City Council <span class="arrow">→</span></a>
+            <p>Bellingham appoints several WTA board members.</p>
+          </li>
+          <li>
+            <a href="https://whatcomcounty.us/153/Council" target="_blank" rel="noopener">Whatcom County Council <span class="arrow">→</span></a>
+            <p>The county appoints board members too, and sets county transportation policy.</p>
+          </li>
+          <li>
+            <a href="https://president.wwu.edu/contact" target="_blank" rel="noopener">WWU Administration <span class="arrow">→</span></a>
+            <p>The university negotiates the student bus pass directly with WTA.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footlegend">
+      <span><i class="swatch" style="background:#2F6F4E"></i>Line F — Free fares</span>
+      <span><i class="swatch" style="background:#B4502A"></i>Line P — Paratransit</span>
+      <span><i class="swatch" style="background:#1F5C73"></i>Line D — Riders on the board</span>
+    </div>
+    <p>Fast &amp; Free Whatcom is an independent, grassroots campaign. It is not affiliated with WTA, the City of Bellingham, Whatcom County, or WWU.</p>
+    <p>Figures on WTA's current fare plan, fleet, and board structure are drawn from public WTA materials and reporting as of August 2026 — verify current details at ridewta.com before publishing.</p>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('signup-form');
+  const msg = document.getElementById('signup-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name || !emailOk){
+      msg.textContent = 'Enter your name and a valid email address.';
+      msg.className = 'err';
+      return;
+    }
+    msg.textContent = 'Thanks, ' + name.split(' ')[0] + ' — you\'re on the list. (Connect this form to a real backend before launch.)';
+    msg.className = 'ok';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
